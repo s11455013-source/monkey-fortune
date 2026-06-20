@@ -1,0 +1,144 @@
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    
+    /* 【賽車方格旗＋川崎綠重機深邃背景】 */
+    background-color: #0b0f12;
+    background-image: 
+        linear-gradient(45deg, #111a1e 25%, transparent 25%, transparent 75%, #111a1e 75%, #111a1e),
+        linear-gradient(45deg, #111a1e 25%, #0b0f12 25%, #0b0f12 75%, #111a1e 75%, #111a1e),
+        linear-gradient(135deg, rgba(10,15,18,0.4) 0%, rgba(26,188,156,0.15) 100%);
+    background-size: 40px 40px, 40px 40px, 100% 100%;
+    background-position: 0 0, 20px 20px, 0 0;
+}
+
+.container {
+    /* 【碳纖維質感霧黑外框 ＋ 川崎經典萊姆綠發光邊框】 */
+    background: linear-gradient(145deg, #141b1f, #0d1317);
+    border: 3px solid #10b981; /* 川崎綠色線條 */
+    padding: 40px 30px;
+    border-radius: 28px;
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.3), inset 0 0 15px rgba(0,0,0,0.5);
+    text-align: center;
+    max-width: 450px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 裝飾線：營造賽道速度感 */
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #ff4500, #10b981, #ffaa00);
+}
+
+h1 {
+    /* 【極速重機風金屬字】 */
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+p.subtitle {
+    color: #94a3b8;
+    font-size: 1rem;
+    margin-bottom: 35px;
+    font-weight: 500;
+}
+
+.fortune-box {
+    font-size: 5.8rem;
+    margin: 25px 0;
+    cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    user-select: none;
+    /* 讓籃球有霓虹倒影的感覺 */
+    filter: drop-shadow(0 8px 15px rgba(255, 69, 0, 0.5));
+}
+
+.fortune-box:hover {
+    /* 移過去時籃球會放大並帥氣地旋轉 */
+    transform: scale(1.15) rotate(15deg);
+}
+
+.btn {
+    /* 【爆抽爆抽：動感烈焰橘紅按鈕】 */
+    background: linear-gradient(135deg, #ff4500 0%, #ff1e56 100%);
+    color: white;
+    border: none;
+    padding: 15px 45px;
+    font-size: 1.25rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 20px rgba(255, 69, 0, 0.4);
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-bottom: 3px solid #b33000;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #ff6326 0%, #ff3b6b 100%);
+    box-shadow: 0 6px 25px rgba(255, 69, 0, 0.7), 0 0 15px rgba(16, 185, 129, 0.5);
+    transform: translateY(-3px);
+}
+
+.btn:active {
+    transform: translateY(1px);
+    border-bottom: 1px solid #b33000;
+}
+
+#result-display {
+    margin-top: 35px;
+    min-height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.love-note {
+    font-size: 1.2rem;
+    
+    /* 🎯 這裡百分之百改成最耀眼的純白色了！ */
+    color: #ffffff; 
+    
+    line-height: 1.6;
+    font-weight: bold;
+    
+    /* 【情話框：極流暢黑金剛賽車座椅質感】 */
+    background: rgba(30, 41, 59, 0.95); /* 微調不透明度，讓白字更凸顯 */
+    padding: 20px 24px;
+    border-left: 5px solid #10b981; /* 川崎綠邊框 */
+    border-right: 5px solid #ff4500; /* 籃球橘邊框 */
+    border-radius: 12px;
+    
+    /* 增加文字微微的黑陰影，讓白字在任何角度看都超級明顯 */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    
+    animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+    width: 100%;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
